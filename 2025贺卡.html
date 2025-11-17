@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黎明小可爱生日快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffcfe0, #ff9ec0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            perspective: 1000px;
+        }
+        
+        .card {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+        
+        .card-front, .card-inside {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #ff9ec0, #ff6ba0);
+            color: white;
+            text-align: center;
+        }
+        
+        .card-inside {
+            background: linear-gradient(135deg, #fff5f8, #ffe4ec);
+            color: #ff6ba0;
+            transform: rotateY(180deg);
+            text-align: center;
+        }
+        
+        .card.open .card-front {
+            transform: rotateY(-180deg);
+        }
+        
+        .card.open .card-inside {
+            transform: rotateY(0);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .birthday-cake {
+            width: 200px;
+            height: 150px;
+            margin: 20px auto;
+            position: relative;
+        }
+        
+        .cake {
+            width: 160px;
+            height: 80px;
+            background: #ff9ec0;
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+        }
+        
+        .cake-top {
+            width: 180px;
+            height: 20px;
+            background: #ff6ba0;
+            border-radius: 10px;
+            position: absolute;
+            bottom: 80px;
+            left: 10px;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 40px;
+            background: #4cd7d0;
+            position: absolute;
+            bottom: 100px;
+            left: 95px;
+            border-radius: 5px;
+        }
+        
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: #ffde59;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            bottom: 140px;
+            left: 92.5px;
+            animation: flicker 1.5s infinite alternate;
+        }
+        
+        .balloons {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .balloon {
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            position: relative;
+            animation: float 4s infinite ease-in-out;
+        }
+        
+        .balloon:before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.7);
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .balloon:nth-child(1) {
+            background: #ff9ec0;
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: #4cd7d0;
+            animation-delay: 0.5s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: #ffde59;
+            animation-delay: 1s;
+        }
+        
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            animation: heart-float 5s linear infinite;
+        }
+        
+        .open-instruction {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes heart-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .signature {
+            margin-top: 30px;
+            font-style: italic;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 500px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+            
+            .card {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card" id="birthdayCard">
+            <div class="card-front">
+                <div class="balloons">
+                    <div class="balloon"></div>
+                    <div class="balloon"></div>
+                    <div class="balloon"></div>
+                </div>
+                <h1>黎明小可爱</h1>
+                <h2>生日快乐！</h2>
+                <div class="birthday-cake">
+                    <div class="cake"></div>
+                    <div class="cake-top"></div>
+                    <div class="candle"></div>
+                    <div class="flame"></div>
+                </div>
+                <p class="open-instruction">点击打开贺卡</p>
+                <div class="hearts" id="heartsContainer"></div>
+            </div>
+            <div class="card-inside">
+                <h2>亲爱的黎明宝贝</h2>
+                <p class="message">和你在一起的每一天都很幸福</p>
+                <p class="message">愿你的每一天都充满阳光和欢笑</p>
+                <p class="message">愿你的每一个愿望都能实现</p>
+                <p class="signature">爱你的我 ??</p>
+                <div class="hearts" id="insideHearts"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 点击卡片打开
+        const card = document.getElementById('birthdayCard');
+        card.addEventListener('click', function() {
+            this.classList.toggle('open');
+        });
+        
+        // 创建飘动的心形
+        function createHearts(container, count) {
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '?';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        
+        // 初始化心形
+        const heartsContainer = document.getElementById('heartsContainer');
+        const insideHearts = document.getElementById('insideHearts');
+        createHearts(heartsContainer, 15);
+        createHearts(insideHearts, 10);
+        
+        // 添加一些交互效果
+        const balloons = document.querySelectorAll('.balloon');
+        balloons.forEach(balloon => {
+            balloon.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.2)';
+            });
+            
+            balloon.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
